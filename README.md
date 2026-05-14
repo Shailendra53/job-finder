@@ -4,7 +4,7 @@ A self-hosted job search assistant that scrapes job listings from multiple sourc
 
 No subscriptions, no tracking, no data sent to third parties unless you explicitly configure a paid LLM backend.
 
-![Dashboard screenshot placeholder]
+<img width="1505" height="825" alt="image" src="https://github.com/user-attachments/assets/8594f05f-df07-4a62-ba8b-4efb8170e992" />
 
 ---
 
