@@ -1,0 +1,17 @@
+ollama
+fastapi
+uvicorn[standard]
+jinja2
+requests
+beautifulsoup4
+lxml
+schedule
+python-dotenv
+aiosqlite
+httpx
+python-multipart
+pypdf
+psutil
+openai
+anthropic
+google-generativeai

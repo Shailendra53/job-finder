@@ -1,0 +1,498 @@
+{% extends "base.html" %}
+{% block title %} — Profile{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto space-y-6">
+
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-bold text-gray-900">Profile</h1>
+      <p class="text-sm text-gray-500 mt-0.5">Manage your resume, links, and job preferences.</p>
+    </div>
+    {% if saved %}
+    <span class="inline-flex items-center gap-1.5 text-sm text-green-700 bg-green-50 border border-green-200 px-3 py-1.5 rounded-lg font-medium">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      Saved
+    </span>
+    {% elif error %}
+    <span class="inline-flex items-center gap-1.5 text-sm text-red-600 bg-red-50 border border-red-200 px-3 py-1.5 rounded-lg font-medium">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+      {{ error }}
+    </span>
+    {% endif %}
+  </div>
+
+  <form method="POST" action="/profile" enctype="multipart/form-data" class="space-y-6">
+
+    <!-- Profile Links -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 space-y-4 border border-gray-100">
+      <div class="flex items-center gap-2 pb-1 border-b border-gray-100">
+        <svg class="w-4 h-4 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+        </svg>
+        <h2 class="text-base font-semibold text-gray-800">Profile Links</h2>
+        <span class="ml-auto text-xs text-gray-400">Shown as icons in the navbar</span>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+            LinkedIn
+          </span>
+        </label>
+        <input type="url" name="linkedin" value="{{ links.linkedin }}"
+               placeholder="https://linkedin.com/in/your-profile"
+               class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"/>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-gray-800" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+            GitHub
+          </span>
+        </label>
+        <input type="url" name="github" value="{{ links.github }}"
+               placeholder="https://github.com/your-username"
+               class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"/>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            Website
+          </span>
+        </label>
+        <input type="url" name="website" value="{{ links.website }}"
+               placeholder="https://your-website.com"
+               class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"/>
+      </div>
+    </div>
+
+    <!-- Job Preferences -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 space-y-4 border border-gray-100">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 class="text-base font-semibold text-gray-800">Job Preferences</h2>
+          <p class="text-xs text-gray-500 mt-0.5">Used by the pipeline to filter and score jobs.</p>
+        </div>
+        <div class="flex items-center gap-1.5 text-xs text-amber-600 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-lg shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          Stop pipeline before changing
+        </div>
+      </div>
+
+      <!-- Preferred Location -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Preferred Location
+        </label>
+        {% if not prefs.preferred_location %}
+        <div class="mb-2 flex items-center gap-2 text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          Location not found in resume. Please enter it below so the pipeline knows where to look for jobs.
+        </div>
+        {% endif %}
+        <div class="relative" id="location-wrapper">
+          <!-- Hidden input submitted with the form — only set on valid dropdown selection -->
+          <input type="hidden" name="preferred_location" id="location-hidden" value="{{ prefs.preferred_location }}"/>
+          <!-- Display/search input — not submitted -->
+          <input type="text" id="location-input"
+                 value="{{ prefs.preferred_location }}"
+                 placeholder="Type to search cities and countries…"
+                 autocomplete="off"
+                 {% if pipeline_running %}disabled{% endif %}
+                 class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300
+                        {% if pipeline_running %}bg-gray-100 text-gray-400 cursor-not-allowed{% endif %}
+                        {% if not prefs.preferred_location %}border-amber-300{% endif %}"/>
+          {% if pipeline_running %}
+          <div class="mt-1 flex items-center gap-1.5 text-xs text-amber-600">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span id="location-lock-msg">Location is locked while the pipeline is running.</span>
+          </div>
+          {% endif %}
+          <!-- Spinner -->
+          <div id="location-spinner" class="hidden absolute right-3 top-2.5">
+            <svg class="animate-spin w-4 h-4 text-gray-400" viewBox="0 0 24 24" fill="none">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
+            </svg>
+          </div>
+          <!-- Dropdown -->
+          <ul id="location-dropdown"
+              class="hidden absolute z-50 left-0 right-0 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-64 overflow-y-auto text-sm">
+          </ul>
+        </div>
+        <p class="text-xs text-gray-400 mt-1">Select a location from the suggestions — only confirmed selections are saved.</p>
+      </div>
+
+      <!-- Work Mode -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">Work Mode</label>
+        <div class="flex flex-col gap-2">
+          {% for value, label, desc in [
+              ('onsite', 'On-site only',     'Only show jobs requiring physical presence in your preferred location.'),
+              ('remote', 'Remote only',       'Only show fully remote jobs with no on-site requirement.'),
+              ('both',   'On-site or Remote', 'Show on-site jobs in your location AND remote-friendly jobs.'),
+          ] %}
+          <label class="flex items-start gap-3 p-3 border rounded-lg cursor-pointer hover:bg-gray-50 transition
+                        {% if prefs.work_mode == value %}border-indigo-300 bg-indigo-50{% endif %}">
+            <input type="radio" name="work_mode" value="{{ value }}"
+                   {% if prefs.work_mode == value %}checked{% endif %}
+                   class="mt-0.5 accent-indigo-600"/>
+            <div>
+              <div class="text-sm font-medium text-gray-800">{{ label }}</div>
+              <div class="text-xs text-gray-500">{{ desc }}</div>
+            </div>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Resume -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 space-y-3 border border-gray-100">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-semibold text-gray-800">Resume</h2>
+          <p class="text-xs text-gray-500 mt-0.5">Used for job matching and cover letter generation. Saved to <code class="bg-gray-100 px-1 rounded">resume.txt</code>.</p>
+        </div>
+      </div>
+      <!-- Upload widget -->
+      <div id="upload-zone"
+           class="border-2 border-dashed border-gray-200 rounded-lg px-4 py-5 text-center hover:border-indigo-300 transition-colors cursor-pointer"
+           onclick="document.getElementById('resume-file-input').click()"
+           ondragover="event.preventDefault(); this.classList.add('border-indigo-400','bg-indigo-50')"
+           ondragleave="this.classList.remove('border-indigo-400','bg-indigo-50')"
+           ondrop="handleDrop(event)">
+
+        <!-- Default state -->
+        <div id="upload-default">
+          <svg class="w-7 h-7 mx-auto mb-2 text-gray-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <p class="text-sm text-gray-500"><span class="font-medium text-indigo-600">Click to upload</span> or drag and drop</p>
+          <p class="text-xs text-gray-400 mt-1">TXT or PDF &mdash; click <strong>Save Profile</strong> after selecting</p>
+        </div>
+
+        <!-- TXT selected state -->
+        <div id="upload-txt-ready" class="hidden">
+          <svg class="w-7 h-7 mx-auto mb-2 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          <p id="txt-filename" class="text-sm font-medium text-green-700"></p>
+          <p class="text-xs text-green-600 mt-1">Loaded into editor below &mdash; review then click <strong>Save Profile</strong></p>
+        </div>
+
+        <!-- PDF selected state -->
+        <div id="upload-pdf-ready" class="hidden">
+          <svg class="w-7 h-7 mx-auto mb-2 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+          </svg>
+          <p id="pdf-filename" class="text-sm font-medium text-indigo-700"></p>
+          <p class="text-xs text-indigo-500 mt-1">Click <strong>Save Profile</strong> to extract text and save</p>
+        </div>
+
+        <input id="resume-file-input" type="file" name="resume_file" accept=".txt,.pdf"
+               class="hidden" onchange="onFileSelected(this)"/>
+      </div>
+
+      <div class="flex items-center gap-3 text-xs text-gray-400">
+        <div class="flex-1 h-px bg-gray-100"></div>
+        <span>or edit directly below</span>
+        <div class="flex-1 h-px bg-gray-100"></div>
+      </div>
+
+      <textarea name="resume" id="resume-textarea" rows="28"
+                class="w-full border rounded-lg px-3 py-2 text-sm font-mono leading-relaxed resize-y focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                spellcheck="false">{{ resume }}</textarea>
+    </div>
+
+    <div class="flex justify-end">
+      <button id="save-btn" type="submit"
+              class="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition shadow-sm">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+          <polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+        </svg>
+        Save Profile
+      </button>
+    </div>
+
+  </form>
+</div>
+
+<!-- Confirmation modal (shown after save) -->
+{% if saved %}
+<div id="save-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-md mx-4 p-6 space-y-4">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <div>
+        <h3 class="text-base font-semibold text-gray-900">Profile saved!</h3>
+        <p class="text-xs text-gray-500">Here's what we'll use to find jobs for you. Update anytime.</p>
+      </div>
+    </div>
+
+    <div class="bg-gray-50 rounded-xl divide-y divide-gray-100 text-sm">
+      <div class="flex items-center gap-3 px-4 py-2.5">
+        <svg class="w-4 h-4 text-gray-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        <span class="text-gray-500 w-28 shrink-0">Location</span>
+        <span class="font-medium text-gray-800">
+          {% if prefs.preferred_location %}{{ prefs.preferred_location }}{% else %}<span class="text-amber-500">Not set — please add it</span>{% endif %}
+        </span>
+      </div>
+      <div class="flex items-center gap-3 px-4 py-2.5">
+        <svg class="w-4 h-4 text-gray-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+        <span class="text-gray-500 w-28 shrink-0">Work Mode</span>
+        <span class="font-medium text-gray-800">
+          {% if prefs.work_mode == 'onsite' %}On-site only
+          {% elif prefs.work_mode == 'remote' %}Remote only
+          {% else %}On-site or Remote{% endif %}
+        </span>
+      </div>
+      <div class="flex items-center gap-3 px-4 py-2.5">
+        <svg class="w-4 h-4 text-blue-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        <span class="text-gray-500 w-28 shrink-0">LinkedIn</span>
+        <span class="font-medium text-gray-800 truncate">{{ links.linkedin or '—' }}</span>
+      </div>
+      <div class="flex items-center gap-3 px-4 py-2.5">
+        <svg class="w-4 h-4 text-gray-700 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+        </svg>
+        <span class="text-gray-500 w-28 shrink-0">GitHub</span>
+        <span class="font-medium text-gray-800 truncate">{{ links.github or '—' }}</span>
+      </div>
+      {% if links.website %}
+      <div class="flex items-center gap-3 px-4 py-2.5">
+        <svg class="w-4 h-4 text-indigo-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        <span class="text-gray-500 w-28 shrink-0">Website</span>
+        <span class="font-medium text-gray-800 truncate">{{ links.website }}</span>
+      </div>
+      {% endif %}
+    </div>
+
+    <p class="text-xs text-gray-400 text-center">
+      These details drive job fetching and scoring. You can change them here anytime.<br>
+      Changes to location or work mode take effect on the <strong>next pipeline run</strong>.
+    </p>
+
+    <button onclick="document.getElementById('save-modal').remove()"
+            class="w-full bg-indigo-600 text-white py-2.5 rounded-lg text-sm font-medium hover:bg-indigo-700 transition">
+      Got it, let's find jobs!
+    </button>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+function onFileSelected(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const isTxt = file.name.toLowerCase().endsWith('.txt');
+
+  // Show correct state panel
+  document.getElementById('upload-default').classList.add('hidden');
+  document.getElementById('upload-txt-ready').classList.toggle('hidden', !isTxt);
+  document.getElementById('upload-pdf-ready').classList.toggle('hidden', isTxt);
+
+  if (isTxt) {
+    document.getElementById('txt-filename').textContent = file.name;
+    const reader = new FileReader();
+    reader.onload = e => {
+      document.getElementById('resume-textarea').value = e.target.result;
+    };
+    reader.readAsText(file);
+  } else {
+    document.getElementById('pdf-filename').textContent = file.name;
+  }
+}
+
+function handleDrop(event) {
+  event.preventDefault();
+  document.getElementById('upload-zone').classList.remove('border-indigo-400', 'bg-indigo-50');
+  const file = event.dataTransfer.files[0];
+  if (!file) return;
+  const input = document.getElementById('resume-file-input');
+  const dt = new DataTransfer();
+  dt.items.add(file);
+  input.files = dt.files;
+  onFileSelected(input);
+}
+
+// ── Location autocomplete ──────────────────────────────────────────────────
+(function () {
+  const display  = document.getElementById('location-input');
+  const hidden   = document.getElementById('location-hidden');
+  const dropdown = document.getElementById('location-dropdown');
+  const spinner  = document.getElementById('location-spinner');
+  if (!display) return;
+
+  let debounceTimer = null;
+  let activeIdx = -1;
+  // The last value confirmed via dropdown selection
+  let confirmedValue = hidden.value;
+
+  const ALLOWED = new Set(['city', 'state', 'country']);
+
+  function formatResult(props) {
+    const parts = [];
+    if (props.name) parts.push(props.name);
+    if (props.state && props.state !== props.name) parts.push(props.state);
+    if (props.country) parts.push(props.country);
+    return parts.join(', ');
+  }
+
+  function showDropdown(items) {
+    dropdown.innerHTML = '';
+    activeIdx = -1;
+    if (!items.length) { dropdown.classList.add('hidden'); return; }
+    items.forEach(label => {
+      const li = document.createElement('li');
+      li.className = 'flex items-center gap-2 px-4 py-2.5 cursor-pointer hover:bg-indigo-50 text-gray-700';
+      li.innerHTML = `<svg class="w-3.5 h-3.5 text-gray-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+      </svg><span>${label}</span>`;
+      li.addEventListener('mousedown', (e) => { e.preventDefault(); selectItem(label); });
+      dropdown.appendChild(li);
+    });
+    dropdown.classList.remove('hidden');
+  }
+
+  function selectItem(label) {
+    confirmedValue = label;
+    display.value  = label;
+    hidden.value   = label;
+    dropdown.classList.add('hidden');
+    activeIdx = -1;
+  }
+
+  function revert() {
+    // If the user didn't pick from the dropdown, revert to the last confirmed value
+    display.value = confirmedValue;
+    dropdown.classList.add('hidden');
+  }
+
+  function setActive(idx) {
+    const items = dropdown.querySelectorAll('li');
+    items.forEach(el => el.classList.remove('bg-indigo-50', 'text-indigo-700'));
+    activeIdx = Math.max(-1, Math.min(idx, items.length - 1));
+    if (activeIdx >= 0) items[activeIdx].classList.add('bg-indigo-50', 'text-indigo-700');
+  }
+
+  async function fetchSuggestions(q) {
+    spinner.classList.remove('hidden');
+    try {
+      const res  = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8&lang=en`);
+      const json = await res.json();
+      const labels = [];
+      const seen   = new Set();
+      for (const f of (json.features || [])) {
+        const p = f.properties;
+        if (!ALLOWED.has(p.type) && !ALLOWED.has(p.osm_value)) continue;
+        const label = formatResult(p);
+        if (label && !seen.has(label)) { seen.add(label); labels.push(label); }
+      }
+      if (display.value.trim() === q) showDropdown(labels);
+    } catch (_) {}
+    finally { spinner.classList.add('hidden'); }
+  }
+
+  display.addEventListener('input', () => {
+    const q = display.value.trim();
+    // Clear hidden value while user is typing — only set on selection
+    hidden.value = '';
+    if (q.length < 2) { dropdown.classList.add('hidden'); return; }
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => fetchSuggestions(q), 300);
+  });
+
+  display.addEventListener('blur', () => {
+    // Small delay so mousedown on dropdown item fires first
+    setTimeout(revert, 150);
+  });
+
+  display.addEventListener('keydown', e => {
+    const items = dropdown.querySelectorAll('li');
+    if (e.key === 'ArrowDown')       { e.preventDefault(); setActive(activeIdx + 1); }
+    else if (e.key === 'ArrowUp')    { e.preventDefault(); setActive(activeIdx - 1); }
+    else if (e.key === 'Enter' && activeIdx >= 0) {
+      e.preventDefault();
+      selectItem(items[activeIdx].querySelector('span').textContent);
+    } else if (e.key === 'Escape')   { revert(); }
+  });
+
+  document.addEventListener('click', e => {
+    if (!document.getElementById('location-wrapper').contains(e.target)) revert();
+  });
+})();
+
+// ── Location lock while pipeline runs ─────────────────────────────────────
+(function () {
+  {% if pipeline_running %}
+  const input = document.getElementById('location-input');
+  const msg   = document.getElementById('location-lock-msg');
+  const poll  = setInterval(async () => {
+    try {
+      const res  = await fetch('/api/pipeline-status');
+      const { running } = await res.json();
+      if (!running) {
+        clearInterval(poll);
+        input.disabled = false;
+        input.classList.remove('bg-gray-100', 'text-gray-400', 'cursor-not-allowed');
+        if (msg) msg.textContent = 'Pipeline stopped — you can now edit the location.';
+      }
+    } catch (_) {}
+  }, 2000);
+  {% endif %}
+})();
+
+// Loading state on submit
+document.querySelector('form').addEventListener('submit', () => {
+  const btn = document.getElementById('save-btn');
+  btn.disabled = true;
+  btn.innerHTML = `
+    <svg class="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none">
+      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
+    </svg>
+    Saving…`;
+});
+</script>
+{% endblock %}
